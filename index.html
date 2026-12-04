@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffc93c">
+<title>오늘의 생활꿀팁 · 추천템 모음</title>
+<meta name="description" content="인스타그램 @_ggul_tip_ 릴스에서 소개한 생활꿀팁 추천템을 한곳에 모았습니다.">
+<meta property="og:title" content="오늘의 생활꿀팁 · 추천템 모음">
+<meta property="og:description" content="인스타그램 @_ggul_tip_ 릴스에서 소개한 생활꿀팁 추천템을 한곳에 모았습니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍯</text></svg>">
+<style>
+  :root{
+    --honey:#ffc93c;
+    --honey-deep:#f0a500;
+    --ink:#1b1b1b;
+    --ink-soft:#5b5b5b;
+    --ink-faint:#8a8a8a;
+    --line:#e8e4dc;
+    --bg:#f8f7f4;
+    --card:#ffffff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px 40px;}
+
+  /* header */
+  header{
+    background:linear-gradient(180deg,#fff6da 0%,#f8f7f4 100%);
+    padding:calc(22px + env(safe-area-inset-top)) 0 18px;
+    border-bottom:1px solid transparent;
+  }
+  .brand{
+    display:flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;color:#9a6b00;letter-spacing:.02em;
+  }
+  .brand .dot{width:6px;height:6px;border-radius:50%;background:var(--honey-deep);display:inline-block;}
+  h1{
+    margin:8px 0 6px;
+    font-size:23px;line-height:1.32;font-weight:800;letter-spacing:-0.02em;
+  }
+  h1 .honey{background:linear-gradient(transparent 62%, #ffe08a 62%);padding:0 1px;}
+  .sub{margin:0;font-size:13.5px;color:var(--ink-soft);}
+  .sub a{color:#8a5a00;text-decoration:none;font-weight:700;border-bottom:1px solid #eccb7a;}
+
+  /* search */
+  .searchbar{
+    position:sticky;top:0;z-index:20;
+    background:var(--bg);
+    padding:10px 0 10px;
+    margin:0 -4px;
+    box-shadow:0 6px 10px -8px rgba(0,0,0,.10);
+  }
+  .searchbox{
+    display:flex;align-items:center;gap:8px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:0 12px;
+    height:46px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .searchbox:focus-within{border-color:#f0c869;box-shadow:0 0 0 3px rgba(255,201,60,.22);}
+  .searchbox svg{flex:none;width:18px;height:18px;stroke:var(--ink-faint);}
+  .searchbox input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font:inherit;font-size:15px;color:var(--ink);
+  }
+  .searchbox input::placeholder{color:#aaa;}
+  .clear{
+    display:none;flex:none;border:0;background:#eeeae2;color:#777;
+    width:22px;height:22px;border-radius:50%;font-size:13px;line-height:1;
+    cursor:pointer;padding:0;
+  }
+  .clear.show{display:block;}
+
+  /* meta line */
+  .metaline{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:12.5px;color:var(--ink-faint);
+    padding:2px 2px 12px;
+  }
+  .metaline strong{color:var(--ink-soft);font-weight:700;}
+
+  /* cards */
+  .list{display:flex;flex-direction:column;gap:14px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 16px 14px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .card.featured{
+    border:1.5px solid var(--honey);
+    box-shadow:0 6px 18px rgba(240,165,0,.14);
+    background:linear-gradient(180deg,#fffdf6 0%,#ffffff 46%);
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    background:var(--honey);
+    color:#3d2a00;
+    font-size:11.5px;font-weight:800;letter-spacing:-0.01em;
+    padding:5px 10px;border-radius:999px;
+    margin:0 0 10px;
+  }
+  .meta{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    margin-bottom:8px;font-size:12px;color:var(--ink-faint);
+  }
+  .tag{
+    display:inline-flex;align-items:center;gap:4px;
+    background:#f3f0e9;color:#7a6a45;
+    padding:3px 8px;border-radius:6px;
+    font-size:11.5px;font-weight:700;
+  }
+  .num-badge{
+    display:inline-flex;align-items:center;
+    background:#2b1d00;color:#ffc93c;
+    padding:3px 8px;border-radius:6px;
+    font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;
+    letter-spacing:.02em;
+  }
+  .meta time{font-variant-numeric:tabular-nums;}
+  .reel-link{
+    margin-left:auto;color:#8a8a8a;text-decoration:none;font-size:11.5px;
+    border-bottom:1px solid #e2ddd3;padding-bottom:1px;white-space:nowrap;
+  }
+  .topic{
+    margin:0 0 4px;font-size:12.5px;color:#a08a5e;font-weight:600;
+  }
+  .name{
+    margin:0 0 8px;
+    font-size:17px;font-weight:800;letter-spacing:-0.02em;line-height:1.38;
+  }
+  .price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;}
+  .price{font-size:19px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;}
+  .reviews{font-size:12px;color:var(--ink-faint);}
+  .reason{
+    margin:0 0 14px;
+    font-size:14px;line-height:1.55;color:var(--ink-soft);
+    padding-left:10px;border-left:2px solid #f0e2b8;
+  }
+  .buy{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;height:48px;border-radius:12px;
+    background:var(--honey);color:#2b1d00;
+    font-size:16px;font-weight:800;letter-spacing:-0.01em;
+    text-decoration:none;
+    transition:transform .08s ease, background .15s ease;
+  }
+  .buy:active{transform:scale(.985);background:#f7bd22;}
+  .buy svg{width:15px;height:15px;stroke:#2b1d00;}
+
+  /* empty */
+  .empty{
+    display:none;text-align:center;padding:48px 20px;color:var(--ink-faint);
+  }
+  .empty.show{display:block;}
+  .empty .big{font-size:30px;display:block;margin-bottom:10px;}
+  .empty p{margin:0;font-size:14px;line-height:1.6;}
+
+  /* footer */
+  footer{margin-top:26px;}
+  .notice{
+    background:#f2efe8;border:1px solid #e8e3d8;border-radius:12px;
+    padding:13px 14px;
+    font-size:11.5px;line-height:1.6;color:#726a5c;
+  }
+  .notice strong{display:block;margin-bottom:4px;color:#5c5445;font-size:11.5px;}
+  .foot{
+    margin:16px 0 0;text-align:center;font-size:11px;color:#a8a29a;line-height:1.7;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#f2efe9;--ink-soft:#c3bdb2;--ink-faint:#948d81;
+      --line:#33302a;--bg:#171614;--card:#201f1c;
+    }
+    header{background:linear-gradient(180deg,#2a2416 0%,#171614 100%);}
+    h1 .honey{background:linear-gradient(transparent 62%, #6b5410 62%);}
+    .brand{color:#e5b93f;}
+    .sub a{color:#f0c869;border-bottom-color:#6b5410;}
+    .searchbar{box-shadow:0 6px 10px -8px rgba(0,0,0,.5);}
+    .tag{background:#2b2822;color:#d8c48c;}
+    .num-badge{background:#ffc93c;color:#2b1d00;}
+    .clear{background:#34302a;color:#bbb;}
+    .card.featured{background:linear-gradient(180deg,#242015 0%,#201f1c 46%);}
+    .badge{color:#2b1d00;}
+    .buy{color:#2b1d00;}
+    .notice{background:#232019;border-color:#35302a;color:#b3aa9a;}
+    .notice strong{color:#cfc5b2;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot"></span>생활꿀팁 추천템</div>
+    <h1>오늘의 생활꿀팁<br><span class="honey">추천템 모음</span></h1>
+    <p class="sub">인스타그램 <a href="https://www.instagram.com/_ggul_tip_/" target="_blank" rel="noopener noreferrer">@_ggul_tip_</a> 릴스에 소개한 제품만 모았어요.</p>
+  </header>
+
+  <div class="searchbar">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="번호(예: 013) 또는 키워드(예: 샤워기, 얼룩)로 찾기">
+      <button class="clear" id="clear" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+  </div>
+
+  <div class="metaline">
+    <span>전체 <strong id="count">0</strong>개 추천템</span>
+    <span>업데이트 <strong id="updated">-</strong></span>
+  </div>
+
+  <main class="list" id="list"></main>
+
+  <div class="empty" id="empty">
+    <span class="big">🔍</span>
+    <p>검색 결과가 없어요.<br>다른 키워드로 찾아보세요.</p>
+  </div>
+
+  <footer>
+    <div class="notice">
+      <strong>공정위 대가성 고지</strong>
+      이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      가격·재고·배송 조건은 쿠팡 상품 페이지 기준이며, 시점에 따라 달라질 수 있습니다.
+    </div>
+    <p class="foot">© 생활꿀팁 · 인스타그램 @_ggul_tip_</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var listEl = document.getElementById('list');
+  var emptyEl = document.getElementById('empty');
+  var countEl = document.getElementById('count');
+  var updatedEl = document.getElementById('updated');
+  var qEl = document.getElementById('q');
+  var clearEl = document.getElementById('clear');
+  var items = [];
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function card(item, featured) {
+    var c = el('article', 'card' + (featured ? ' featured' : ''));
+
+    if (featured) {
+      c.appendChild(el('div', 'badge', '🔥 오늘의 릴스 추천템'));
+    }
+
+    var meta = el('div', 'meta');
+    if (item.no) meta.appendChild(el('span', 'num-badge', 'No.' + item.no));
+    meta.appendChild(el('span', 'tag', item.emoji + ' ' + item.tag));
+    meta.appendChild(el('time', null, item.date.replace(/-/g, '.')));
+    if (item.reel) {
+      var reel = el('a', 'reel-link', '릴스 보기 ↗');
+      reel.href = item.reel;
+      reel.target = '_blank';
+      reel.rel = 'noopener noreferrer';
+      meta.appendChild(reel);
+    }
+    c.appendChild(meta);
+
+    if (item.topic) c.appendChild(el('p', 'topic', item.topic));
+    c.appendChild(el('h2', 'name', item.name));
+
+    var priceRow = el('div', 'price-row');
+    priceRow.appendChild(el('span', 'price', item.price));
+    if (item.reviews) priceRow.appendChild(el('span', 'reviews', item.reviews));
+    c.appendChild(priceRow);
+
+    if (item.reason) c.appendChild(el('p', 'reason', item.reason));
+
+    var a = el('a', 'buy', '쿠팡에서 보기');
+    a.href = item.link;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', item.name + ' 쿠팡에서 보기');
+    a.insertAdjacentHTML('beforeend',
+      '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>');
+    c.appendChild(a);
+
+    return c;
+  }
+
+  function render() {
+    var q = qEl.value.trim().toLowerCase();
+    var shown = items.filter(function (it) {
+      if (!q) return true;
+      var noStr = it.no ? (it.no + ' no.' + it.no + ' ' + String(parseInt(it.no, 10))) : '';
+      var hay = [noStr, it.name, it.tag, it.topic, it.reason, it.price, it.date].join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    listEl.textContent = '';
+    var frag = document.createDocumentFragment();
+    shown.forEach(function (it, i) {
+      var featured = (i === 0 && shown.length === items.length && !q);
+      frag.appendChild(card(it, featured));
+    });
+    listEl.appendChild(frag);
+
+    countEl.textContent = q ? shown.length + ' / ' + items.length : String(items.length);
+    emptyEl.classList.toggle('show', shown.length === 0);
+    clearEl.classList.toggle('show', q.length > 0);
+  }
+
+  fetch('products.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      items = Array.isArray(data) ? data : (data.items || []);
+      if (data.updated) updatedEl.textContent = data.updated.replace(/-/g, '.');
+      render();
+    })
+    .catch(function () {
+      countEl.textContent = '0';
+      emptyEl.classList.add('show');
+      emptyEl.querySelector('p').textContent = '목록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.';
+    });
+
+  qEl.addEventListener('input', render);
+  clearEl.addEventListener('click', function () {
+    qEl.value = '';
+    qEl.focus();
+    render();
+  });
+})();
+</script>
+</body>
+</html>

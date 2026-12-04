@@ -263,19 +263,21 @@
     var c = el('article', 'card' + (featured ? ' featured' : ''));
 
     if (featured) {
-      c.appendChild(el('div', 'badge', '🔥 오늘의 릴스 추천템'));
+      c.appendChild(el('div', 'badge', '🔥 오늘의 추천템'));
     }
 
     var meta = el('div', 'meta');
     if (item.no) meta.appendChild(el('span', 'num-badge', 'No.' + item.no));
     meta.appendChild(el('span', 'tag', item.emoji + ' ' + item.tag));
     meta.appendChild(el('time', null, item.date.replace(/-/g, '.')));
-    if (item.reel) {
-      var reel = el('a', 'reel-link', '릴스 보기 ↗');
-      reel.href = item.reel;
-      reel.target = '_blank';
-      reel.rel = 'noopener noreferrer';
-      meta.appendChild(reel);
+    var srcLink = item.reel ? { href: item.reel, label: '릴스 보기 ↗' }
+      : (item.thread ? { href: item.thread, label: '스레드 보기 ↗' } : null);
+    if (srcLink) {
+      var src = el('a', 'reel-link', srcLink.label);
+      src.href = srcLink.href;
+      src.target = '_blank';
+      src.rel = 'noopener noreferrer';
+      meta.appendChild(src);
     }
     c.appendChild(meta);
 

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OAuth 콜백 — pickle-yt-uploader</title>
+<style>
+  body{margin:0;background:#f8f7f4;color:#1b1b1b;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6}
+  main{max-width:760px;margin:0 auto;padding:40px 20px}
+  pre{background:#fff;border:1px solid #e8e4dc;border-radius:12px;padding:16px;white-space:pre-wrap;word-break:break-all;font-size:13px}
+  button{margin-top:8px;padding:8px 14px;border-radius:8px;border:1px solid #c9c4b8;background:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <h1>OAuth 콜백 (pickle-yt-uploader 전용)</h1>
+  <p>아래 값은 이 페이지의 주소(URL)에 담긴 OAuth 인증 코드입니다. 운영자 본인만 사용합니다.</p>
+  <h2>code</h2>
+  <pre id="code">(없음)</pre>
+  <h2>state</h2>
+  <pre id="state">(없음)</pre>
+  <h2>전체 URL</h2>
+  <pre id="full"></pre>
+  <button id="copy" type="button">code 복사</button>
+  <p><a href="./index.html">← pickle-yt-uploader 안내로 돌아가기</a></p>
+</main>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var code = p.get('code') || '(없음)';
+  var state = p.get('state') || '(없음)';
+  var err = p.get('error');
+  document.getElementById('code').textContent = err ? ('ERROR: ' + err) : code;
+  document.getElementById('state').textContent = state;
+  document.getElementById('full').textContent = location.href;
+  document.getElementById('copy').addEventListener('click', function(){
+    if (navigator.clipboard) navigator.clipboard.writeText(code);
+  });
+})();
+</script>
+</body>
+</html>
